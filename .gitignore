@@ -8,3 +8,4 @@ CLAUDE.md
 results/**/predictions*.csv
 results/layer_a/extension.csv
 manuscript/
+docs/paper_notes.md

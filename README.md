@@ -44,7 +44,6 @@ Vietnam.
 ```
 docs/
   protocol.md                 Frozen analysis protocol (git tag protocol-v1) and its "Deviations after freeze" log
-  paper_notes.md              Dated log of every result, decision, figure and number used in the manuscript
   ke_hoach_trien_khai.md      Project plan (Vietnamese)
   huong_dan_kiem_tra_toa_do.md  Guide for the manual station-coordinate check (Vietnamese)
   background/                 Data-source survey, novelty checks, venue notes, decision-parameter sources
