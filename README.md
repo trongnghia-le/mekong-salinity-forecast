@@ -1,5 +1,7 @@
 # Probabilistic dekadal salinity forecasts for the Mekong Delta, Vietnam
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23923298.svg)](https://doi.org/10.5281/zenodo.23923298)
+
 Code, frozen analysis protocol, aggregated scores and figures for a study of **10-day (dekadal) maximum salinity
 forecasts at the 28 stations of the national salinity bulletin** of Vietnam's National Center for
 Hydro-Meteorological Forecasting (NCHMF). The study has four parts:
@@ -84,7 +86,7 @@ The verdicts follow the frozen protocol's criteria literally. Full numbers are i
 | H1: the pooled model beats persistence, climatology and the official forecast on MAE | Not supported. The model matches the official forecast and persistence but does not beat them |
 | H2a: conformal 90% intervals are calibrated in forward testing | Supported for HGB |
 | H2b: plain conformal coverage drops under spatial transfer and Mondrian calibration restores it | Not supported. Coverage did not drop, so the premise did not occur |
-| H3: calibrated 4 g/L probabilities have a higher economic value than the official forecast | Supported |
+| H3: calibrated 4 g/L probabilities have a higher economic value than the official forecast | Supported. Most of the gain comes from issuing a probability: the official forecast dressed with its own past errors comes within 0.039 (95% CI −0.012 to 0.098); deviation D7 |
 | H4: the seasonal forecast reduces regret relative to (a) a fixed calendar and (b) climatology | Not supported. Part (a) holds; part (b) does not |
 
 ## Pre-registration: the frozen protocol
@@ -214,7 +216,8 @@ It will be published on GitHub Pages when the paper is published.
 ## Citation and licence
 
 Please cite the article once it is published; this README will be updated with the reference. Until then, cite
-this repository and the commit you used.
+the archived snapshot: Le, T.N., Nguyen, V.N., Ho, M.H., Nguyen, T.B. (2026). *mekong-salinity-forecast: code, frozen
+protocol and aggregated scores* (v1.0-submission). Zenodo. https://doi.org/10.5281/zenodo.23923298
 
 **Code** (`scripts/`, `atlas/`) is released under the [MIT License](LICENSE). **Data** keep their source licences
 (see the table above). In particular, files derived from the ODV CSV are CC BY-SA 4.0, and coordinates derived from

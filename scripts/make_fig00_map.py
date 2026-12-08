@@ -179,24 +179,28 @@ ax.legend(handles=h, loc="lower right", bbox_to_anchor=(0.995, 0.012), frameon=T
           edgecolor="#d0cfca", fancybox=False, borderpad=0.5, handletextpad=0.5, fontsize=6.5).set_zorder(9)
 
 # ---------------- locator inset ----------------
-ia = fig.add_axes([0.09, 0.70, 0.27, 0.27])
-ia.set_facecolor(C_SEA)
-ia.set_xlim(INS[0], INS[1]); ia.set_ylim(INS[2], INS[3])
-ia.set_aspect(1 / np.cos(np.radians(12)))
-ic = load("ne_10m_admin_0_countries.geojson", bbi)
-for p, g in ic:
-    isv, isk = p["ADMIN"] == "Vietnam", p["ADMIN"] == "Cambodia"
-    fill(ia, g, fc="#e4e2db" if isv else C_LAND, ec="none", zorder=1)
-    outline(ia, g, color=C_BORDER if (isv or isk) else C_PROV, lw=0.4, zorder=2)
-ia.add_patch(Rectangle((EXT[0], EXT[2]), EXT[1] - EXT[0], EXT[3] - EXT[2], fill=False, ec=C_ST, lw=1.0, zorder=5))
-ia.plot(*KRATIE, "^", ms=5, color=INK, mec="white", mew=0.4, zorder=6)
-ia.annotate("Kratie\n(GloFAS cell)", KRATIE, xytext=(7, -3), textcoords="offset points", ha="left", va="center",
-            fontsize=5.5, path_effects=halo, zorder=7)
-ia.text(104.2, 13.0, "CAMBODIA", fontsize=5, color=MUTED, ha="center")
-ia.text(107.7, 13.6, "VIETNAM", fontsize=5, color=MUTED, ha="center", rotation=-70)
-ia.set_xticks([]); ia.set_yticks([])
-for s in ia.spines.values():
-    s.set_linewidth(0.8)
+# Off for IJDRR (Guide for Authors, read 19/11/2026): "authors should not include a location map which displays a
+# larger area than the bounding box of the study area". Kratie is given by coordinates in the caption instead.
+INSET = False
+if INSET:
+    ia = fig.add_axes([0.09, 0.70, 0.27, 0.27])
+    ia.set_facecolor(C_SEA)
+    ia.set_xlim(INS[0], INS[1]); ia.set_ylim(INS[2], INS[3])
+    ia.set_aspect(1 / np.cos(np.radians(12)))
+    ic = load("ne_10m_admin_0_countries.geojson", bbi)
+    for p, g in ic:
+        isv, isk = p["ADMIN"] == "Vietnam", p["ADMIN"] == "Cambodia"
+        fill(ia, g, fc="#e4e2db" if isv else C_LAND, ec="none", zorder=1)
+        outline(ia, g, color=C_BORDER if (isv or isk) else C_PROV, lw=0.4, zorder=2)
+    ia.add_patch(Rectangle((EXT[0], EXT[2]), EXT[1] - EXT[0], EXT[3] - EXT[2], fill=False, ec=C_ST, lw=1.0, zorder=5))
+    ia.plot(*KRATIE, "^", ms=5, color=INK, mec="white", mew=0.4, zorder=6)
+    ia.annotate("Kratie\n(GloFAS cell)", KRATIE, xytext=(7, -3), textcoords="offset points", ha="left", va="center",
+                fontsize=5.5, path_effects=halo, zorder=7)
+    ia.text(104.2, 13.0, "CAMBODIA", fontsize=5, color=MUTED, ha="center")
+    ia.text(107.7, 13.6, "VIETNAM", fontsize=5, color=MUTED, ha="center", rotation=-70)
+    ia.set_xticks([]); ia.set_yticks([])
+    for s in ia.spines.values():
+        s.set_linewidth(0.8)
 
 # ---------------- self-check ----------------
 assert len(st) == 28 and st.station.is_unique

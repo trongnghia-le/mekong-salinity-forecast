@@ -202,3 +202,15 @@ Approved by the owner on 01/11/2026, after the core-B run (none changes a model,
   results/core_b/calibration_summary.csv). They are computed from the released reliability bins and do not enter any
   hypothesis criterion; no verdict changes. The pre-specified metrics (CRPS, hit and false-alarm rates, PSS at 1, 2
   and 4 g/L), computed at the time of scoring, are now reported in an appendix table.
+- **D7** (owner, 08/12/2026; after scoring, during revision for SERRA). Two checks added in answer to foreseeable
+  reviewer questions (scripts/run_d7_checks.py; results/core_b/d7_*.csv, d7_summary.md). Neither enters a hypothesis
+  criterion; no model, metric or verdict changes.
+  (a) Dressed benchmarks for H3: the official forecast and persistence turned into P(Smax > 4 g/L) with their own
+  errors on the log1p scale (g/L errors as a sensitivity run) over all rows of the seasons before the test season,
+  clipped to [0.01, 0.99]; REV areas and Brier scores on the same rows, C/L grid and bootstrap resamples as H3.
+  Result (forward, HGB): REV area 0.557 vs dressed official 0.517; difference 0.039 [-0.012, 0.098]. Dressing
+  alone lifts the official forecast by 0.089 [0.049, 0.137] of the 0.129 gap. H3 stays supported as pre-registered,
+  but the model's gain over a dressed official forecast is not established.
+  (b) Coverage of the CQR interval by month, distance group, station and previous-dekad miss, because conformal
+  coverage assumes exchangeable scores. Forward HGB: 0.874-1.000 by month, 0.778-1.000 by station (3 of 28 below
+  0.80); miss rate 0.220 after a miss vs 0.076 after a hit.
